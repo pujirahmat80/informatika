@@ -1,0 +1,6 @@
+{
+  "name": "Remidial ASAS I Informatika VII",
+  "description": "Aplikasi Ujian Remidial ASAS I Mata Pelajaran Informatika Kelas VII SMP Negeri 1 Wonosari Tahun Pelajaran 2026/2027 dengan penilaian otomatis, notifikasi real-time, proteksi soal, mode malam, dan portal admin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

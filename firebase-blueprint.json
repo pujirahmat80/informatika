@@ -1,0 +1,101 @@
+{
+  "entities": {
+    "ExamResult": {
+      "title": "ExamResult",
+      "description": "Student remedial exam submission record with score breakdown and real-time teacher feedback",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "kelas": {
+          "type": "string",
+          "enum": ["VII A", "VII B", "VII C", "VII D", "VII E", "VII F", "VII G"]
+        },
+        "absen": {
+          "type": "integer"
+        },
+        "deviceId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "score": {
+          "type": "number"
+        },
+        "correctCount": {
+          "type": "integer"
+        },
+        "pgCorrect": {
+          "type": "integer"
+        },
+        "pgkCorrect": {
+          "type": "integer"
+        },
+        "bsCorrect": {
+          "type": "integer"
+        },
+        "totalQuestions": {
+          "type": "integer"
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "durationSeconds": {
+          "type": "integer"
+        },
+        "violationCount": {
+          "type": "integer"
+        },
+        "teacherNote": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "studentName",
+        "kelas",
+        "absen",
+        "deviceId",
+        "score",
+        "correctCount",
+        "pgCorrect",
+        "pgkCorrect",
+        "bsCorrect",
+        "totalQuestions",
+        "passed",
+        "durationSeconds",
+        "violationCount",
+        "teacherNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/exam_results/{resultId}": {
+      "schema": {
+        "$ref": "#/entities/ExamResult"
+      },
+      "description": "Stores student remedial ASAS I Informatics exam attempts and teacher feedback notes"
+    }
+  }
+}
